@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuizDrill — Placement MCQ Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="desk">
+
+    <section id="setup-screen" class="card">
+      <div class="ticket"><span class="ticket-label">QuizDrill</span></div>
+      <h1>What are we drilling today?</h1>
+      <p class="sub">Type any topic — OOP, DBMS, Aptitude, Operating Systems, anything.</p>
+      <form id="setup-form">
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" placeholder="e.g. Object-Oriented Programming" autocomplete="off" required>
+        <div class="row">
+          <div class="field">
+            <label for="numQuestions">Questions</label>
+            <select id="numQuestions">
+              <option value="5">5</option>
+              <option value="10" selected>10</option>
+              <option value="15">15</option>
+              <option value="20">20</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="difficulty">Difficulty</label>
+            <select id="difficulty">
+              <option value="easy">Easy</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" id="useGrounding" checked>
+          <label for="useGrounding" class="checkbox-label">
+            Bias toward real, frequently-repeated exam questions
+            <span class="hint">Uses Google Search grounding so the AI checks what's commonly tested before writing — adds a few seconds, and you can turn it off if it ever errors out.</span>
+          </label>
+        </div>
+        <button type="submit" id="generate-btn" class="btn-primary">Generate quiz</button>
+      </form>
+      <p id="setup-error" class="error" hidden></p>
+    </section>
+
+    <section id="loading-screen" class="card" hidden>
+      <div class="stamp-spin"></div>
+      <p id="loading-text">Writing your questions…</p>
+    </section>
+
+    <section id="quiz-screen" class="card" hidden>
+      <div class="ticket">
+        <span class="ticket-label" id="quiz-subject"></span>
+        <span class="ticket-count" id="quiz-progress"></span>
+        <span class="ticket-timer" id="quiz-timer">⏱ 50s</span>
+        <span class="ticket-score" id="quiz-score"></span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div id="question-block">
+        <h2 id="question-text"></h2>
+        <div id="options-list" class="options"></div>
+        <div id="explanation" class="explanation" hidden></div>
+      </div>
+      <button id="next-btn" class="btn-primary" hidden>Next question →</button>
+      <p class="kbd-hint">Press <kbd>A</kbd>–<kbd>D</kbd> to answer, <kbd>Enter</kbd> for next</p>
+    </section>
+
+    <section id="results-screen" class="card" hidden>
+      <div class="ticket"><span class="ticket-label">Results</span></div>
+      <h2 id="results-title"></h2>
+      <p id="results-score" class="big-score"></p>
+      <p id="results-message"></p>
+      <button id="retry-btn" class="btn-primary">Try another quiz</button>
+    </section>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
